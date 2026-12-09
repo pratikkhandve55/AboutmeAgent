@@ -6,16 +6,15 @@ from dotenv import load_dotenv
 from openai import OpenAI
 import os
 
-
 load_dotenv(override=True)
-Gemini_API_KEY = os.getenv('Gemini_API_KEY')
+Gemini_API_KEY = os.getenv("Gemini_API_KEY")
 
 
 gemini = OpenAI(
-    api_key= Gemini_API_KEY,
-    base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
+    api_key=Gemini_API_KEY,
+    base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
 )
-MODEL_NAME = "gemini-2.5-flash-lite"
+MODEL_NAME = "gemini-3.5-flash-lite"
 system = [{"role": "system", "content": TWIN_SYSTEM_PROMPT}]
 
 
@@ -66,7 +65,4 @@ if __name__ == "__main__":
         theme=gr.themes.Base(),
     )
 
-    demo.launch(
-    server_name="0.0.0.0",
-    server_port=int(os.environ.get("PORT", 7860))
-)
+    demo.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)))
